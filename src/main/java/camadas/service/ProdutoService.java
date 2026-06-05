@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import camadas.model.Produto;
-import camadas.model.ProdutoRepository;
+import camadas.repository.ProdutoRepository;
 
 public class ProdutoService {
     private final ProdutoRepository repository;

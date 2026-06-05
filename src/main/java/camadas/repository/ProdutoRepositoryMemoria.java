@@ -1,4 +1,4 @@
-package camadas.infraestrutura;
+package camadas.repository;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import camadas.model.Produto;
-import camadas.model.ProdutoRepository;
 
 public class ProdutoRepositoryMemoria implements ProdutoRepository {
     private final Map<Integer, Produto> produtos = new LinkedHashMap<>();

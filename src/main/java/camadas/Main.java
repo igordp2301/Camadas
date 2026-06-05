@@ -1,7 +1,7 @@
 package camadas;
 
 import camadas.controller.ProdutoController;
-import camadas.infraestrutura.ProdutoRepositoryMemoria;
+import camadas.repository.ProdutoRepositoryMemoria;
 import camadas.service.ProdutoService;
 
 public class Main {

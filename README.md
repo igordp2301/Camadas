@@ -13,8 +13,8 @@ src/main/java/camadas
 |   +-- ProdutoService.java
 +-- model
 |   +-- Produto.java
++-- repository
 |   +-- ProdutoRepository.java
-+-- infraestrutura
     +-- ProdutoRepositoryMemoria.java
 ```
 
@@ -22,8 +22,8 @@ src/main/java/camadas
 
 - Apresentacao/Controller: `ProdutoController`, responsavel por receber a acao do usuario e exibir resultados.
 - Aplicacao/Service: `ProdutoService`, responsavel pelas regras de uso do sistema.
-- Dominio/Model: `Produto` e `ProdutoRepository`, responsaveis pela entidade e pelo contrato de persistencia.
-- Infraestrutura: `ProdutoRepositoryMemoria`, responsavel por armazenar os dados em memoria.
+- Model: `Produto`, responsavel por representar a entidade principal do sistema.
+- Repository: `ProdutoRepository` e `ProdutoRepositoryMemoria`, responsaveis pelo contrato e pela implementacao do acesso aos dados.
 
 ## Conectores
 
@@ -41,7 +41,7 @@ Main
               -> ProdutoRepositoryMemoria
 ```
 
-A camada de apresentacao nao acessa diretamente a infraestrutura. Ela chama a camada de aplicacao, que usa o contrato do dominio para persistir ou buscar dados.
+A camada de apresentacao nao acessa diretamente o repository. Ela chama a camada de service, que usa o contrato do model para persistir ou buscar dados.
 
 ## Como executar
 
@@ -52,4 +52,4 @@ java -cp target/classes camadas.Main
 
 ## Como explicar na apresentacao
 
-Este exemplo implementa o padrao em camadas porque cada parte do sistema tem uma responsabilidade separada. O controller cuida da interacao com o usuario, o service concentra as regras de negocio, o model representa os dados e contratos principais, e a infraestrutura implementa o armazenamento. Assim, seria possivel trocar o armazenamento em memoria por banco de dados sem alterar o controller.
+Este exemplo implementa o padrao em camadas porque cada parte do sistema tem uma responsabilidade separada. O controller cuida da interacao com o usuario, o service concentra as regras de negocio, o model representa os dados e contratos principais, e o repository implementa o armazenamento. Assim, seria possivel trocar o armazenamento em memoria por banco de dados sem alterar o controller.
